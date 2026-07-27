@@ -1,0 +1,17 @@
+<div style="padding:2rem">
+  <h2>Student Profile</h2>
+  <p><strong>Name:</strong> Mithra J</p>
+  <p><strong>ID:</strong> S2024001</p>
+  <p><strong>GPA:</strong> 3.8</p>
+
+  <h3>Enrolled Courses</h3>
+  @if (enrolledCourses.length === 0) {
+    <p>No courses enrolled yet.</p>
+  } @else {
+    @for (course of enrolledCourses; track course.id) {
+      <div style="border:1px solid #ddd;padding:8px;margin:4px;border-radius:4px">
+        {{ course.name }} ({{ course.code }})
+      </div>
+    }
+  }
+</div>

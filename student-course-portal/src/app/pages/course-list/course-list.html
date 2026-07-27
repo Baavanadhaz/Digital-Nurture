@@ -1,0 +1,26 @@
+<div style="padding:2rem">
+  <h2>Available Courses</h2>
+
+  @if (isLoading) {
+    <p>Loading courses...</p>
+  } @else {
+    @if (courses.length === 0) {
+      <p>No courses available.</p>
+    } @else {
+      <div style="display:flex;flex-wrap:wrap">
+        @for (course of courses; track course.id) {
+          <div (click)="goToDetail(course.id)" style="cursor:pointer">
+            <app-course-card
+              [course]="course"
+              (enrollRequested)="onEnroll($event)">
+            </app-course-card>
+          </div>
+        }
+      </div>
+    }
+  }
+
+  @if (selectedCourseId) {
+    <p>Selected course ID: {{ selectedCourseId }}</p>
+  }
+</div>

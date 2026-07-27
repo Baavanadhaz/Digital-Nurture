@@ -1,0 +1,59 @@
+<div style="padding:2rem;max-width:500px">
+  <h2>Reactive Enrollment Form</h2>
+  <form [formGroup]="enrollForm" (ngSubmit)="onSubmit()">
+
+    <div style="margin-bottom:1rem">
+      <label>Student Name</label><br>
+      <input formControlName="studentName" style="padding:8px;width:100%">
+      @if (enrollForm.get('studentName')?.touched && enrollForm.get('studentName')?.errors?.['required']) {
+        <span style="color:red">Name is required</span>
+      }
+      @if (enrollForm.get('studentName')?.errors?.['minlength']) {
+        <span style="color:red">Min 3 characters</span>
+      }
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Email</label><br>
+      <input formControlName="studentEmail" style="padding:8px;width:100%">
+      @if (enrollForm.get('studentEmail')?.errors?.['emailTaken']) {
+        <span style="color:red">Email already taken</span>
+      }
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Course ID</label><br>
+      <input formControlName="courseId" style="padding:8px;width:100%">
+      @if (enrollForm.get('courseId')?.errors?.['noCourseCode']) {
+        <span style="color:red">Course code starting with XX is not allowed</span>
+      }
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Semester</label><br>
+      <select formControlName="preferredSemester" style="padding:8px">
+        <option value="Odd">Odd</option>
+        <option value="Even">Even</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <input type="checkbox" formControlName="agreeToTerms">
+      <label>Agree to Terms</label>
+    </div>
+
+    <!-- FormArray -->
+    <div formArrayName="additionalCourses">
+      <label>Additional Courses</label>
+      @for (ctrl of additionalCourses.controls; track $index; let i = $index) {
+        <div style="display:flex;gap:8px;margin:4px 0">
+<input [formControl]="$any(ctrl)" style="padding:8px;flex:1">          <button type="button" (click)="removeCourse(i)">Remove</button>
+        </div>
+      }
+    </div>
+    <button type="button" (click)="addCourse()" style="margin:8px 0">Add Another Course</button>
+
+    <br>
+    <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+  </form>
+</div>

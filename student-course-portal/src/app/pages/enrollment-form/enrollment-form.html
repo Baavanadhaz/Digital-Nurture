@@ -1,0 +1,57 @@
+<div style="padding:2rem;max-width:500px">
+  <h2>Enrollment Request Form</h2>
+
+  @if (submitted) {
+    <div style="background:#e8f5e9;padding:1rem;border-radius:4px;margin-bottom:1rem">
+      Enrollment request submitted successfully!
+    </div>
+  }
+
+  <form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)">
+    <div style="margin-bottom:1rem">
+      <label>Student Name</label><br>
+      <input name="studentName" [(ngModel)]="studentName" required minlength="3"
+             #nameCtrl="ngModel" style="padding:8px;width:100%">
+      @if (nameCtrl.touched && nameCtrl.errors?.['required']) {
+        <span style="color:red">Name is required</span>
+      }
+      @if (nameCtrl.touched && nameCtrl.errors?.['minlength']) {
+        <span style="color:red">Name must be at least 3 characters</span>
+      }
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Email</label><br>
+      <input name="studentEmail" [(ngModel)]="studentEmail" required email
+             #emailCtrl="ngModel" style="padding:8px;width:100%">
+      @if (emailCtrl.touched && emailCtrl.errors?.['required']) {
+        <span style="color:red">Email is required</span>
+      }
+      @if (emailCtrl.touched && emailCtrl.errors?.['email']) {
+        <span style="color:red">Enter a valid email</span>
+      }
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Course ID</label><br>
+      <input name="courseId" [(ngModel)]="courseId" required type="number"
+             style="padding:8px;width:100%">
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label>Preferred Semester</label><br>
+      <select name="preferredSemester" [(ngModel)]="preferredSemester" required style="padding:8px">
+        <option value="Odd">Odd</option>
+        <option value="Even">Even</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <input type="checkbox" name="agreeToTerms" [(ngModel)]="agreeToTerms" required>
+      <label>I agree to the terms</label>
+    </div>
+
+    <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+    <button type="button" (click)="enrollForm.resetForm()" style="margin-left:8px">Reset</button>
+  </form>
+</div>
